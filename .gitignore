@@ -1,0 +1,16 @@
+# Virtual Environment
+bird/
+__pycache__/
+
+# Large Data & Models
+data/
+assets
+models/*.pth
+models/*.pt
+
+# System files
+.DS_Store
+
+# Ignore all text and JSON files
+*.txt
+*.json
