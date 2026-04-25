@@ -1,43 +1,99 @@
-🦜 BirdSense AI: Cross-Platform Avian Identifier
-BirdSense AI is a professional-grade mobile application designed to identify 25 common bird species found in India, with specialized metadata for the Kerala region. Originally developed as a research project using PyTorch, it has been fully ported to Flutter for real-time mobile inference.
-📊 Project Progression & Milestones
-Phase 1: Custom training of MobileNetV3-Large in PyTorch, achieving 93.08% validation accuracy.
+# 🦜 BirdSense AI  
+**Cross-Platform Bird Identification App (Flutter + TFLite)**
 
-Phase 2: Model quantization and conversion from .pth to TensorFlow Lite (TFLite) for edge deployment.
+BirdSense AI is a mobile application that identifies **25 bird species commonly found in India**, with region-specific metadata focused on **Kerala**.  
 
-Phase 3: Development of a bilingual Flutter UI with Softmax-normalized confidence scoring.
+Originally developed using **PyTorch**, the model has been optimized and deployed on mobile using **TensorFlow Lite**, enabling real-time inference directly on-device.
 
-Phase 4: Integration of audioplayers for species-specific vocalization playback.
-🚀 Key Features
-Dual-Language Support: Seamless toggle between English and Malayalam for all bird descriptions and UI elements.
+---
 
-Real-Time Inference: Optimized TFLite pipeline for low-latency identification on Android and iOS.
+# 🚀 Features
 
-Scientific Accuracy: Integrated IUCN Red List status and scientific nomenclature for every identified species.
+- 🌐 **Bilingual Support** (English & Malayalam)  
+- ⚡ **Real-Time On-Device Inference** (TensorFlow Lite)  
+- 🔊 **Bird Call Playback**  
+- 📊 **Confidence Scoring with 45% threshold**  
+- 🧬 **Scientific Information (IUCN status)**  
 
-Bimodal Verification: Users can verify AI predictions via high-fidelity audio bird calls and visual descriptions.
+---
 
-Smart Thresholding: Implemented a 45% confidence threshold to filter noise and prevent false positives.
-Core Logic: Flutter & Dart.AI Engine: TensorFlow Lite (tflite_flutter).Image Processing: package:image (Resizing to $224 \times 224$ with ImageNet normalization).Hardware: Optimized for Apple Silicon (M4 Pro) development and Raspberry Pi 4 deployment.Deployment Optimization: * Debug Build: Standard debugging model deployed at approximately 220 MB for full logging and inspection.Release Optimization: Application size significantly reduced through AOT compilation, asset compression, and ABI splitting for production.
-📂 Mobile App Structure
+# 🧠 Model Overview
+
+- Architecture: **MobileNetV3-Large**  
+- Training Framework: **PyTorch**  
+- Validation Accuracy: **93.08%**  
+- Deployment Format: **TensorFlow Lite (.tflite)**  
+- Input Size: `224 × 224`  
+
+---
+
+# 📂 Project Structure
+
+```
 bird_sense_app/
+│
 ├── assets/
-│   ├── bird_model.tflite     # Optimized 25-class TFLite model
-│   ├── labels.txt            # Class index mapping
-│   ├── birds_metadata.json   # Bilingual JSON database
-│   └── audio/                # .mp3 recordings of bird calls
+│   ├── bird_model.tflite
+│   ├── labels.txt
+│   ├── birds_metadata.json
+│   └── audio/
+│
 ├── lib/
-│   ├── main.dart             # UI, Theme, and Audio Controller
+│   ├── main.dart
 │   └── services/
-│       ├── bird_classifier.dart # Image processing & TFLite inference
-│       └── metadata_service.dart # Metadata retrieval logic
-└── pubspec.yaml              # Dependency and asset configuration
-📈 Supported Species Highlights
-The system recognizes 25 species with specific focus on conservation status:
+│       ├── bird_classifier.dart
+│       └── metadata_service.dart
+│
+└── pubspec.yaml
+```
 
-Vulnerable (VU): Sarus Crane.
+---
 
-Near Threatened (NT): Northern Lapwing.
+# 📱 Installation
 
-Least Concern (LC): Common Kingfisher, Indian Peacock, Asian Green Bee-Eater, etc.
-📲 Deployment
+## Run Locally
+
+```
+git clone https://github.com/dhanusvs/Bird-Identifier-AI.git
+cd Bird-Identifier-AI/bird_sense_app
+flutter pub get
+flutter run
+```
+
+---
+
+## Build APK
+
+```
+flutter build apk --release
+```
+
+---
+
+# ⚙️ Dependencies
+
+- `tflite_flutter`  
+- `image`  
+- `image_picker`  
+- `audioplayers`  
+
+---
+
+# 🔮 Future Improvements
+
+- Bird sound recognition  
+- Cloud model updates  
+- Location-based suggestions  
+- More species support  
+
+---
+
+# 👨‍💻 Author
+
+
+
+---
+
+# 📄 License
+
+
