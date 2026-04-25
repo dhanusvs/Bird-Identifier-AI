@@ -1,30 +1,43 @@
-# 🦜 BirdSense AI: 25-Species Avian Identifier
+🦜 BirdSense AI: Cross-Platform Avian Identifier
+BirdSense AI is a professional-grade mobile application designed to identify 25 common bird species found in India, with specialized metadata for the Kerala region. Originally developed as a research project using PyTorch, it has been fully ported to Flutter for real-time mobile inference.
+📊 Project Progression & Milestones
+Phase 1: Custom training of MobileNetV3-Large in PyTorch, achieving 93.08% validation accuracy.
 
-BirdSense AI is a high-performance deep learning application designed to identify 25 common bird species found in India, with a specific focus on the Kerala context. Built with **PyTorch** and optimized for **Apple Silicon (M4 Pro)**, the system provides real-time identification, bilingual descriptions (English & Malayalam), and conservation data.
+Phase 2: Model quantization and conversion from .pth to TensorFlow Lite (TFLite) for edge deployment.
 
-## 🚀 Key Features
-* **High Accuracy:** Custom-trained **MobileNetV3-Large** model achieving **93.08% validation accuracy**.
-* **Model Robustness:** Integrated "Unknown" class and confidence thresholding (45%) to prevent misidentification of non-bird objects.
-* **Bilingual Interface:** Full support for **English** and **Malayalam** descriptions and UI labels.
-* **Scientific Metadata:** Provides Scientific Names and **IUCN Red List** conservation status for every species.
-* **Multimedia Integration:** Includes high-quality reference galleries and audio files of bird calls for user verification.
-* **Hardware Optimized:** Utilizes **Metal Performance Shaders (MPS)** for GPU-accelerated inference on Mac.
+Phase 3: Development of a bilingual Flutter UI with Softmax-normalized confidence scoring.
 
-## 📊 Supported Species
-The model identifies 25 species, including:
-* **Vulnerable (VU):** Sarus Crane.
-* **Near Threatened (NT):** Northern Lapwing.
-* **Least Concern (LC):** Asian Green Bee-Eater, Common Kingfisher, Indian Peafowl, etc.
+Phase 4: Integration of audioplayers for species-specific vocalization playback.
+🚀 Key Features
+Dual-Language Support: Seamless toggle between English and Malayalam for all bird descriptions and UI elements.
 
-## 🛠️ Project Structure
-```text
-Bird_identifier/
-├── app.py              # Streamlit Web Interface
-├── app_gradio.py       # Gradio Research Interface
-├── train.py            # Training script optimized for MPS
-├── assets/audio/       # Bird call recordings (.mp3)
-├── data/               # Augmented dataset (37,500 images)
-│   ├── train/
-│   └── validation/
-├── models/             # Trained weights (.pth) and class labels
-└── birds_metadata.json # Bilingual descriptions and scientific data
+Real-Time Inference: Optimized TFLite pipeline for low-latency identification on Android and iOS.
+
+Scientific Accuracy: Integrated IUCN Red List status and scientific nomenclature for every identified species.
+
+Bimodal Verification: Users can verify AI predictions via high-fidelity audio bird calls and visual descriptions.
+
+Smart Thresholding: Implemented a 45% confidence threshold to filter noise and prevent false positives.
+Core Logic: Flutter & Dart.AI Engine: TensorFlow Lite (tflite_flutter).Image Processing: package:image (Resizing to $224 \times 224$ with ImageNet normalization).Hardware: Optimized for Apple Silicon (M4 Pro) development and Raspberry Pi 4 deployment.Deployment Optimization: * Debug Build: Standard debugging model deployed at approximately 220 MB for full logging and inspection.Release Optimization: Application size significantly reduced through AOT compilation, asset compression, and ABI splitting for production.
+📂 Mobile App Structure
+bird_sense_app/
+├── assets/
+│   ├── bird_model.tflite     # Optimized 25-class TFLite model
+│   ├── labels.txt            # Class index mapping
+│   ├── birds_metadata.json   # Bilingual JSON database
+│   └── audio/                # .mp3 recordings of bird calls
+├── lib/
+│   ├── main.dart             # UI, Theme, and Audio Controller
+│   └── services/
+│       ├── bird_classifier.dart # Image processing & TFLite inference
+│       └── metadata_service.dart # Metadata retrieval logic
+└── pubspec.yaml              # Dependency and asset configuration
+📈 Supported Species Highlights
+The system recognizes 25 species with specific focus on conservation status:
+
+Vulnerable (VU): Sarus Crane.
+
+Near Threatened (NT): Northern Lapwing.
+
+Least Concern (LC): Common Kingfisher, Indian Peacock, Asian Green Bee-Eater, etc.
+📲 Deployment
